@@ -10,6 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://herachat.com.br">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://herachat.com.br">
+<!-- Verificação de domínio Meta (Business Manager → Segurança da marca → Domínios). Preencher o content. -->
+<meta name="facebook-domain-verification" content="">
+<!-- Funil: config (META_PIXEL_ID, LEAD_ENDPOINT) + UTMs/Pixel -->
+<script src="/js/config.js"></script>
+<script src="/js/funil.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -916,6 +922,16 @@ body.menu-open .mobile-menu { transform: translateX(0); }
 .field .err-msg { font-size: 11.5px; color: #d23f3f; display: none; }
 .field.error .err-msg { display: block; }
 .modal .btn-primary { width: 100%; margin-top: 8px; }
+.hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.consent-label { display: flex !important; gap: 10px; align-items: flex-start; font-family: var(--font-body) !important; font-weight: 400 !important; font-size: 12.5px !important; color: var(--ink-soft) !important; line-height: 1.45; cursor: pointer; }
+.consent-label input { width: 16px !important; height: 16px; padding: 0 !important; margin-top: 2px; flex-shrink: 0; accent-color: var(--accent); }
+.consent-label a { color: var(--accent); text-decoration: underline; }
+.field.error .consent-label { color: #d23f3f !important; }
+.form-error { display: none; font-size: 13px; color: #d23f3f; margin-top: 12px; }
+.form-error.show { display: block; }
+.form-error a { text-decoration: underline; font-weight: 600; }
+.stats-note { grid-column: 1 / -1; font-size: 12px; color: var(--ink-soft); opacity: .8; }
+.footer-bottom .inst a { color: rgba(255,255,255,.75); text-decoration: underline; }
 .modal-success { padding: 50px 36px; text-align: center; display: none; }
 .modal-success.show { display: block; }
 .modal-success .succ-ic { width: 76px; height: 76px; margin: 0 auto 22px; border-radius: 50%; background: color-mix(in srgb, #1f9d57 14%, transparent); color: #1f9d57; display: grid; place-items: center; }
@@ -1094,7 +1110,7 @@ body.reduce-motion .whatsapp-fab { animation: none; }
       <div class="microproof reveal" data-delay="4">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Implantação rápida</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Suporte humanizado</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path></svg>Dados 100% seguros</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path></svg>Dados protegidos</span>
       </div>
     </div>
 
@@ -1137,8 +1153,6 @@ body.reduce-motion .whatsapp-fab { animation: none; }
           </div>
         </div>
       </div>
-      <div class="float-badge fb1"><div class="ic" style="background:color-mix(in srgb,#1f9d57 14%,transparent);color:#1f9d57"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="M22 4 12 14.01l-3-3"></path></svg></div><div><div class="bt" data-count="37" data-suffix="%">0</div><div class="bl">mais conversões</div></div></div>
-      <div class="float-badge fb2"><div class="ic" style="background:color-mix(in srgb,#6D1F3A 12%,transparent);color:#6D1F3A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg></div><div><div class="bt">−42%</div><div class="bl">tempo de resposta</div></div></div>
     </div>
   </div>
 </section>
@@ -1275,6 +1289,7 @@ body.reduce-motion .whatsapp-fab { animation: none; }
       <div class="stat-card"><div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg></div><div class="st-val" data-count="86">0</div><div class="st-lbl">Novos contatos hoje</div></div>
       <div class="stat-card"><div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div><div class="st-val" data-count="48" data-suffix="s">0</div><div class="st-lbl">Tempo médio de resposta</div></div>
       <div class="stat-card"><div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"></path><path d="M17 7h4v4"></path></svg></div><div class="st-val" data-count="94" data-suffix="%">0</div><div class="st-lbl">Resolutividade</div></div>
+      <p class="stats-note">Valores ilustrativos de exemplo do painel. Não representam resultados de clientes.</p>
     </div>
   </div>
 </section>
@@ -1299,7 +1314,6 @@ body.reduce-motion .whatsapp-fab { animation: none; }
     <path d="M14.5 12.5V24M25.5 12.5V24M14.5 18.2H25.5" stroke="#202B5C" stroke-width="2.6" stroke-linecap="round"></path>
   </svg>
   <div class="cta-float cfa"><div class="cf-v" data-count="20">0</div><div class="cf-l">atendentes</div></div>
-  <div class="cta-float cfb"><div class="cf-v" data-count="37" data-suffix="%">0</div><div class="cf-l">+ conversões</div></div>
   <div class="container cta-inner reveal">
     <h2>Organize seu atendimento. Acelere suas vendas.</h2>
     <p>Solicite uma demonstração e descubra como o HeraChat pode transformar sua operação no WhatsApp.</p>
@@ -1341,7 +1355,11 @@ body.reduce-motion .whatsapp-fab { animation: none; }
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="inst">© 2026 HeraChat — Digital Hera. Todos os direitos reservados.</p>
+      <p class="inst">© 2026 HeraChat — Digital Hera. Todos os direitos reservados.<br>
+        <!-- PREENCHER: razão social e CNPJ da Digital Hera -->
+        <span class="legal-id">[RAZÃO SOCIAL] · CNPJ [CNPJ]</span> ·
+        <a href="/politica-de-privacidade.html">Política de Privacidade</a> ·
+        <a href="/termos-de-uso.html">Termos de Uso</a></p>
       <div class="socials">
         <a href="https://instagram.com/digitalhera.chat" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle></svg></a>
         <a href="https://facebook.com/digitalhera" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
@@ -1370,7 +1388,10 @@ body.reduce-motion .whatsapp-fab { animation: none; }
         <div class="field"><label for="f-seg">Segmento</label><select id="f-seg" name="segmento"><option value="">Selecione</option><option>Clínicas e consultórios</option><option>Escolas e cursos</option><option>Imobiliárias</option><option>Escritórios e advocacia</option><option>Assistência técnica</option><option>Comércio e varejo</option><option>Agências</option><option>Prestadores de serviço</option><option>Outro</option></select><span class="err-msg">Selecione um segmento.</span></div>
         <div class="field"><label for="f-aten">Atendentes</label><select id="f-aten" name="atendentes"><option value="">Selecione</option><option>1 a 3</option><option>4 a 10</option><option>11 a 20</option><option>Mais de 20</option></select><span class="err-msg">Selecione uma opção.</span></div>
         <div class="field full"><label for="f-dif">Principal dificuldade hoje no atendimento</label><textarea id="f-dif" name="dificuldade" placeholder="Ex: mensagens se perdem, falta de organização por setores…"></textarea></div>
+        <div class="field full hp-field" aria-hidden="true"><label for="f-website">Site</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field full consent"><label class="consent-label" for="f-lgpd"><input id="f-lgpd" name="consentimento_lgpd" type="checkbox" value="true"><span>Concordo com o tratamento dos meus dados pela Digital Hera para contato sobre o HeraChat, conforme a <a href="/politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label><span class="err-msg">É necessário aceitar para continuarmos.</span></div>
       </div>
+      <p class="form-error" id="formError" role="alert">Não foi possível enviar agora. Tente novamente ou <a href="https://wa.me/5511915519060?text=Ol%C3%A1!%20Gostaria%20de%20uma%20demonstra%C3%A7%C3%A3o%20do%20HeraChat." target="_blank" rel="noopener">fale no WhatsApp</a>.</p>
       <button type="submit" class="btn btn-primary btn-lg">Quero organizar meu WhatsApp</button>
     </form>
     <div class="modal-success" id="modalSuccess">
@@ -1397,8 +1418,7 @@ body.reduce-motion .whatsapp-fab { animation: none; }
 <!-- Tweaks -->
 <div id="tweaks-root"></div>
 
-<!-- Config: edite config.js para configurar Supabase e links -->
-<script src="/js/config.js"></script>
+<!-- Config (js/config.js) é carregado no <head> -->
 
 <!-- Supabase CDN -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

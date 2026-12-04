@@ -213,6 +213,8 @@
     setTimeout(function () {
       if (modalForm) modalForm.style.display = '';
       if (modalSuccess) modalSuccess.classList.remove('show');
+      var fe = document.getElementById('formError');
+      if (fe) fe.classList.remove('show');
     }, 350);
   }
   document.querySelectorAll('[data-open-modal]').forEach(function (b) {
@@ -243,11 +245,26 @@
       setError('f-email', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
       setError('f-seg', document.getElementById('f-seg').value === '');
       setError('f-aten', document.getElementById('f-aten').value === '');
+      setError('f-lgpd', !document.getElementById('f-lgpd').checked);
       if (!valid) {
         var firstErr = modalForm.querySelector('.field.error input, .field.error select');
         if (firstErr) firstErr.focus();
         return;
       }
+      var formErr = document.getElementById('formError');
+      if (formErr) formErr.classList.remove('show');
+      function showSuccess() {
+        modalForm.style.display = 'none';
+        if (modalSuccess) modalSuccess.classList.add('show');
+      }
+
+      /* Honeypot: bots preenchem o campo oculto "website" → finge sucesso, não envia */
+      var hp = document.getElementById('f-website');
+      if (hp && hp.value) { showSuccess(); return; }
+
+      var funil = window.HeraFunil || null;
+      var attr = funil ? funil.attribution() : {};
+      var eventId = funil ? funil.uuid() : String(Date.now());
       var formData = {
         nome: document.getElementById('f-nome').value.trim(),
         empresa: document.getElementById('f-empresa').value.trim(),
@@ -257,14 +274,44 @@
         atendentes: document.getElementById('f-aten').value,
         dificuldade: (document.getElementById('f-dif').value || '').trim(),
         origem: window.location.href,
+        website: hp ? hp.value : '',
+        consentimento_lgpd: true,
+        event_id: eventId,
+        utm_source: attr.utm_source || '',
+        utm_medium: attr.utm_medium || '',
+        utm_campaign: attr.utm_campaign || '',
+        utm_content: attr.utm_content || '',
+        utm_term: attr.utm_term || '',
+        fbclid: attr.fbclid || '',
+        fbp: attr.fbp || '',
+        fbc: attr.fbc || '',
+        pagina: attr.pagina || window.location.href,
+        referrer: attr.referrer || '',
+        utm_first: attr.utm_first || {},
+        utm_last: attr.utm_last || {},
       };
+
+      /* Encaminha ao endpoint central (fire-and-forget; não bloqueia o envio principal) */
+      if (funil) funil.forwardLead({
+        nome: formData.nome, whatsapp: formData.whatsapp, email: formData.email,
+        empresa: formData.empresa, segmento: formData.segmento,
+        atendentes: formData.atendentes, dificuldade: formData.dificuldade,
+        event_id: eventId, attr: attr,
+      });
+
       var btn = modalForm.querySelector('[type="submit"]');
       if (btn) { btn.disabled = true; btn.textContent = 'Enviando...'; }
-      var submit = window._heraSubmit || function () { return Promise.resolve(); };
-      submit(formData).finally(function () {
+      var submit = window._heraSubmit || function () { return Promise.resolve({ ok: false }); };
+      submit(formData).then(function (r) {
         if (btn) { btn.disabled = false; btn.textContent = 'Quero organizar meu WhatsApp'; }
-        modalForm.style.display = 'none';
-        if (modalSuccess) modalSuccess.classList.add('show');
+        if (r && r.ok) {
+          if (funil) funil.track('Lead', { content_name: 'HeraChat demonstração' }, eventId);
+          showSuccess();
+        } else if (formErr) {
+          formErr.classList.add('show');
+        } else {
+          showSuccess();
+        }
       });
     });
     // clear error on input

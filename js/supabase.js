@@ -1,6 +1,7 @@
 /* ============================================================
    HeraChat — Envio de lead via Supabase Edge Function
    A Edge Function cuida do insert + email via Resend (server-side).
+   Resolve sempre com { ok: boolean } (nunca rejeita).
    ============================================================ */
 (function () {
   'use strict';
@@ -10,7 +11,7 @@
 
   if (!EDGE_URL) {
     console.warn('[HeraChat] HERA_EDGE_FN_URL não configurado em config.js');
-    window._heraSubmit = function () { return Promise.resolve(); };
+    window._heraSubmit = function () { return Promise.resolve({ ok: false }); };
     return;
   }
 
@@ -26,13 +27,16 @@
     })
     .then(function (res) {
       if (!res.ok) {
-        return res.json().then(function (body) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
           console.error('[HeraChat] Edge Function error:', body);
+          return { ok: false };
         });
       }
+      return { ok: true };
     })
     .catch(function (err) {
       console.error('[HeraChat] Erro na requisição:', err);
+      return { ok: false };
     });
   };
 

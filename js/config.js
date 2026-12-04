@@ -9,3 +9,14 @@ window.HERA_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOi
 
 /* URL da Edge Function (gerada automaticamente pelo Supabase) */
 window.HERA_EDGE_FN_URL = window.HERA_SUPABASE_URL + '/functions/v1/submit-lead';
+
+/* ============================================================
+   Funil unificado Digital Hera
+   ------------------------------------------------------------
+   META_PIXEL_ID  → ID do Pixel da Meta (vazio = Pixel desligado, nada é carregado)
+   LEAD_ENDPOINT  → URL do endpoint central de leads (vazio = não encaminha)
+   ============================================================ */
+var META_PIXEL_ID = '';
+var LEAD_ENDPOINT = '';
+window.HERA_META_PIXEL_ID = META_PIXEL_ID;
+window.HERA_LEAD_ENDPOINT = LEAD_ENDPOINT;
